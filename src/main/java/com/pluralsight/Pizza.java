@@ -55,7 +55,7 @@ public class Pizza extends Product {
         toppings.add(topping);
     }
 
-    public void addSauces(String sauce) {
+    public void addSauce(String sauce) {
         sauces.add(sauce);
     }
 
@@ -67,7 +67,21 @@ public class Pizza extends Product {
     public BigDecimal getPrice() {
 
         BigDecimal total = BigDecimal.ZERO;
-        
+
+        if (size.equalsIgnoreCase("Personal")) {
+            total = new BigDecimal("8.50");
+        } else if (size.equalsIgnoreCase("Medium")) {
+            total = new BigDecimal("12.00");
+
+        } else if (size.equalsIgnoreCase("Large")) {
+            total = new BigDecimal("16.50");
+
+        }
+
+        for (Topping topping : toppings) {
+            total = total.add(topping.getPrice(size));
+        }
+        return total;
 
     }
 
