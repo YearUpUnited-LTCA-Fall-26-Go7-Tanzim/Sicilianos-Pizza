@@ -42,10 +42,44 @@ public class Topping {
                 }
             } else if (size.equalsIgnoreCase("Medium")) {
                 if (extra) {
-                    
+                    return new BigDecimal("3.00");
+                } else {
+                    return new BigDecimal("2.00");
                 }
+            } else if (size.equalsIgnoreCase("Large")) {
+                if (extra) {
+                    return new BigDecimal("4.50");
+                } else {
+                    return new BigDecimal("3.00");
+                }
+
+            }
+
+        }
+        if(category.equalsIgnoreCase("Cheese")) {
+            if (size.equalsIgnoreCase("Personal")) {
+                if (extra) {
+                    return new BigDecimal("1.05");
+                } else {
+                    return new BigDecimal("0.75");
+                }
+            } else if (size.equalsIgnoreCase("Medium")) {
+                if (extra) {
+                    return new BigDecimal("2.10");
+                } else {
+                    return new BigDecimal("1.50");
+                }
+
+            } else if (size.equalsIgnoreCase("Large")) {
+                if (extra) {
+                    return new BigDecimal("3.15");
+                } else {
+                    return new BigDecimal("2.25");
+                }
+
             }
         }
+        return BigDecimal.ZERO;
 
     }
 
