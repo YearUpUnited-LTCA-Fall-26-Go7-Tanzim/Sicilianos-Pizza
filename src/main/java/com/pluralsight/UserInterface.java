@@ -110,6 +110,70 @@ public class UserInterface {
         System.out.println("2) Medium (12In)");
         System.out.println("3) Large (16In)");
         System.out.println("\nEnter your choice: ");
+        int sizeChoice = scanner.nextInt();
+        scanner.nextLine();
+
+        String size = "";
+
+        if (sizeChoice == 1) {
+            size = "Personal";
+        } else if (sizeChoice == 2) {
+            size = "Medium";
+        } else if (sizeChoice == 3) {
+            size = "Large";
+        } else {
+            System.out.println("Invalid choice. Please try again.");
+            return;
+        }
+        Pizza pizza = new Pizza(size, crust);
+
+        boolean addingMeat = true;
+        while (addingMeat) {
+            System.out.println("Select your meat toppings:");
+            System.out.println("\n1) Pepperoni");
+            System.out.println("2) Sausage");
+            System.out.println("3) Ham");
+            System.out.println("4) Bacon");
+            System.out.println("5) Chicken");
+            System.out.println("6) Meatball");
+            System.out.println("0) Done adding meat");
+            System.out.print("Enter your choice: ");
+            int meatChoice = scanner.nextInt();
+            scanner.nextLine();
+            String meat = "";
+
+            if (meatChoice == 1) {
+                meat = "Pepperoni";
+            } else if (meatChoice == 2) {
+                meat = "Sausage";
+            } else if (meatChoice == 3) {
+                meat = "Ham";
+            } else if (meatChoice == 4) {
+                meat = "Bacon";
+            } else if (meatChoice == 5) {
+                meat = "Chicken";
+            } else if (meatChoice == 6) {
+                meat = "Meatball";
+            } else if (meatChoice == 0) {
+                System.out.println("Your done adding meat.");
+                addingMeat = false;
+            } else {
+                System.out.println("Invalid choice. Please try again.");
+            }
+            if (!meat.isEmpty()) {
+                System.out.print("Would you like extra meat? (Y/N): ");
+                String extraChoice = scanner.nextLine();
+                boolean extra = false;
+
+                if (extraChoice.equalsIgnoreCase("Y")) {
+                    extra = true;
+                }
+                Topping topping = new Topping(meat, "Meat", extra);
+                pizza.addTopping(topping);
+            }
+        }
+        boolean addingCheese = true;
+        
 
     }
 
