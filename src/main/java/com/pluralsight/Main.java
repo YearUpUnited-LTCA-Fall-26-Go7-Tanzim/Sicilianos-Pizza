@@ -10,7 +10,7 @@ public class Main {
         Topping pepperoni = new Topping("Pepperoni", "Meat", false);
         pizza.addTopping(pepperoni);
 
-        Topping mozzarella = new Topping("Mozarella", "Cheese", true);
+        Topping mozzarella = new Topping("Mozzarella", "Cheese", true);
         pizza.addTopping(mozzarella);
 
         pizza.addSauce("Marinara");
@@ -25,6 +25,8 @@ public class Main {
         order.addProduct(garlicKnots);
 
         ReceiptFileManager receiptFileManager = new ReceiptFileManager();
+
+        receiptFileManager.saveReceipt(order);
 
 
     }

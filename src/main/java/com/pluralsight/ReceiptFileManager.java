@@ -84,6 +84,7 @@ public class ReceiptFileManager {
             bufferedWriter.newLine();
 
             bufferedWriter.close();
+            System.out.println(receiptFile.getAbsolutePath());
 
         } catch (IOException e) {
             System.out.println("Error saving receipt");
