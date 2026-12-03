@@ -3,12 +3,11 @@ package com.pluralsight;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.io.File;
 
-public class saveReceipt {
+public class ReceiptFileManager {
 
     public void saveReceipt(Order order) {
 
@@ -33,6 +32,35 @@ public class saveReceipt {
             for (Product product : order.getProducts()) {
                 bufferedWriter.write(product.getName());
                 bufferedWriter.newLine();
+
+                if (product instanceof Pizza) {
+                    Pizza pizza = (Pizza) product;
+
+                    bufferedWriter.write("Size: " + pizza.getSize());
+                    bufferedWriter.newLine();
+                    bufferedWriter.write("Crust: " + pizza.getCrust());
+                    bufferedWriter.newLine();
+
+                    for (Topping topping : pizza.getToppings()) {
+                        bufferedWriter.write("Topping: " + topping.getName());
+
+                        if (topping.isExtra()) {
+                            bufferedWriter.write(" (Extra)");
+                        }
+
+                        bufferedWriter.newLine();
+
+                    }
+                   for (String sauce : pizza.getSauces()) {
+                       bufferedWriter.write("Sauce: " + sauce);
+                       bufferedWriter.newLine();
+                   }
+                   for (String side : pizza.getSides()) {
+                       bufferedWriter.write("Side: " + side);
+                       bufferedWriter.newLine();
+                   }
+                }
+
             }
 
         } catch (IOException e) {
