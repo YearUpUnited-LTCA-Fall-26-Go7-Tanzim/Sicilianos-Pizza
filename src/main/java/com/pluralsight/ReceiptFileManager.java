@@ -59,9 +59,31 @@ public class ReceiptFileManager {
                        bufferedWriter.write("Side: " + side);
                        bufferedWriter.newLine();
                    }
+                   if (pizza.isStuffedCrust()) {
+                       bufferedWriter.write("Stuffed Crust: Yes");
+                       bufferedWriter.newLine();
+                   }
+                } else if (product instanceof Drink) {
+                    Drink drink = (Drink) product;
+
+                    bufferedWriter.write("Size: " + drink.getSize());
+                    bufferedWriter.newLine();
+                    bufferedWriter.write("Flavor: " + drink.getFlavor());
+                    bufferedWriter.newLine();
+
                 }
 
+                bufferedWriter.write("Price: " + product.getPrice());
+                bufferedWriter.newLine();
+
             }
+
+            bufferedWriter.write("--------------------------------------");
+            bufferedWriter.newLine();
+            bufferedWriter.write("Total: $" + order.getTotal());
+            bufferedWriter.newLine();
+
+            bufferedWriter.close();
 
         } catch (IOException e) {
             System.out.println("Error saving receipt");
