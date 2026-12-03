@@ -173,7 +173,105 @@ public class UserInterface {
             }
         }
         boolean addingCheese = true;
-        
+        while (addingCheese) {
+            System.out.println("Select your cheese toppings:");
+            System.out.println("\n1) Mozzarella");
+            System.out.println("2) Parmesan");
+            System.out.println("3) Ricotta");
+            System.out.println("4) Goat Cheese");
+            System.out.println("5) Feta");
+            System.out.println("0) Done adding cheese");
+            System.out.println("\nEnter your choice: ");
+            int cheeseChoice = scanner.nextInt();
+            scanner.nextLine();
+            String cheese = "";
+
+            if (cheeseChoice == 1) {
+                cheese = "Mozzarella";
+            } else if (cheeseChoice == 2) {
+                cheese = "Parmesan";
+            } else if (cheeseChoice == 3) {
+                cheese = "Ricotta";
+            } else if (cheeseChoice == 4) {
+                cheese = "Goat Cheese";
+            } else if (cheeseChoice == 5) {
+                cheese = "Feta";
+            } else if (cheeseChoice == 0) {
+                System.out.println("Your done adding cheese.");
+                addingCheese = false;
+            } else {
+                System.out.println("Invalid choice. Please try again.");
+            }
+            if (!cheese.isEmpty()) {
+                System.out.print("Would you like extra cheese? (Y/N): ");
+                String extraChoice = scanner.nextLine();
+                boolean extra = false;
+                if (extraChoice.equalsIgnoreCase("Y")) {
+                    extra = true;
+                }
+                Topping topping = new Topping(cheese, "Cheese", extra);
+                pizza.addTopping(topping);
+            }
+        }
+        boolean addingRegular = true;
+
+        while (addingRegular) {
+            System.out.println("Select your regular toppings: ");
+            System.out.println("\n1) Onions");
+            System.out.println("2) Mushrooms");
+            System.out.println("3) Bell Peppers");
+            System.out.println("4) Olives");
+            System.out.println("5) Tomatoes");
+            System.out.println("6) Spinach");
+            System.out.println("7) Basil");
+            System.out.println("8) Pineapple");
+            System.out.println("9) Anchovies");
+            System.out.println("0) Done adding regular toppings");
+            System.out.print("Enter your choice: ");
+            int regularChoice = scanner.nextInt();
+            scanner.nextLine();
+            String regular = "";
+
+            if (regularChoice == 1) {
+                regular = "Onions";
+            } else if (regularChoice == 2) {
+                regular = "Mushrooms";
+            } else if (regularChoice == 3) {
+                regular = "Bell Peppers";
+            } else if (regularChoice == 4) {
+                regular = "Olives";
+            } else if (regularChoice == 5) {
+                regular = "Tomatoes";
+            } else if (regularChoice == 6) {
+                regular = "Spinach";
+            } else if (regularChoice == 7) {
+                regular = "Basil";
+            } else if (regularChoice == 8) {
+                regular = "Pineapple";
+            } else if (regularChoice == 9) {
+                regular = "Anchovies";
+            } else if (regularChoice == 0) {
+                System.out.println("Your done adding regular toppings.");
+                addingRegular = false;
+            } else {
+                System.out.println("Invalid choice. Please try again.");
+            }
+            if (!regular.isEmpty()) {
+                System.out.print("Would you like extra Regular toppings (Y/N): ");
+                String regularExtra = scanner.nextLine();
+                boolean extra = false;
+                if (regularExtra.equalsIgnoreCase("Y")) {
+                    extra = true;
+                }
+                Topping topping = new Topping(regular, "Regular", extra);
+                pizza.addTopping(topping);
+            }
+        }
+        boolean addingSauce = true;
+
+        while (addingSauce) {
+            
+        }
 
     }
 
