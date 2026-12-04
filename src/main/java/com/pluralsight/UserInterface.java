@@ -392,10 +392,68 @@ public class UserInterface {
     }
 
     private void addGarlicKnots(Order order) {
-
+        GarlicKnots garlicKnots = new GarlicKnots();
+        order.addProduct(garlicKnots);
+        System.out.println("Garlic Knots have been successfully added to the order");
     }
 
     private void checkout(Order order) {
+        if (order.getProducts().isEmpty()) {
+            System.out.println("Your order is empty ");
+            return;
+        }
+        System.out.println("================================");
+        System.out.println("        ORDER SUMMARY");
+        System.out.println("================================");
+        for (Product product : order.getProducts()) {
+            System.out.println(product.getName());
+            if (product instanceof Pizza) {
+                Pizza pizza = (Pizza) product;
+                System.out.println("Size: " + pizza.getSize());
+                System.out.println("Crust: " + pizza.getCrust());
+                for (Topping topping : pizza.getToppings()) {
+                    System.out.print("Topping: " + topping.getName());
+                    if (topping.isExtra()) {
+                        System.out.print(" (Extra)");
+                    }
+                    System.out.println();
+                }
+                for (String sauce : pizza.getSauces()) {
+                    System.out.println("Sauce: " + sauce);
+                }
+                for (String side : pizza.getSides()) {
+                    System.out.println("Side: " + side);
+                }
+                if (pizza.isStuffedCrust()) {
+                    System.out.println("Stuffed Crust: Yes");
+                }
+            } else if (product instanceof Drink) {
+                Drink drink = (Drink) product;
+                System.out.println("Size: " + drink.getSize());
+                System.out.println("Flavor: " + drink.getFlavor());
+            }
+
+            System.out.println("Price: $" + product.getPrice());
+
+
+        }
+        System.out.println("----------------------------------");
+        System.out.println("Total: $" + order.getTotal());
+
+        System.out.println("\n\n1) Confirm Order");
+        System.out.println("0) cancel Order");
+        System.out.print("\nEnter your choice: ");
+        int orderChoice = scanner.nextInt();
+        scanner.nextLine();
+
+        if (orderChoice == 1) {
+            ReceiptFileManager receiptFileManager = new ReceiptFileManager();
+            receiptFileManager.saveReceipt(order);
+        } else if (orderChoice == 0) {
+            System.out.println("Order has been canceled.");
+        } else {
+            System.out.println("Invalid choice. Please try again.");
+        }
 
     }
 
