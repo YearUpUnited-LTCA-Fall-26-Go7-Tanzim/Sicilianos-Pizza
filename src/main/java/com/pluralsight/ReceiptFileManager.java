@@ -26,11 +26,18 @@ public class ReceiptFileManager {
         try {
             FileWriter writer = new FileWriter(receiptFile);
             BufferedWriter bufferedWriter = new BufferedWriter(writer);
-            bufferedWriter.write("=============================================");
+
+            bufferedWriter.write("=========================================");
             bufferedWriter.newLine();
-            bufferedWriter.write("             SICILIANOS PIZZA");
+            bufferedWriter.write("            SICILIANOS PIZZA");
             bufferedWriter.newLine();
-            bufferedWriter.write("=============================================");
+            bufferedWriter.write("=========================================");
+            bufferedWriter.newLine();
+
+            DateTimeFormatter receiptFormatter = DateTimeFormatter.ofPattern("MM/dd/yyyy hh:mm a");
+            bufferedWriter.write("Date: " + now.format(receiptFormatter));
+            bufferedWriter.newLine();
+            bufferedWriter.write("-----------------------------------------");
             bufferedWriter.newLine();
 
             for (Product product : order.getProducts()) {
@@ -40,13 +47,13 @@ public class ReceiptFileManager {
                 if (product instanceof Pizza) {
                     Pizza pizza = (Pizza) product;
 
-                    bufferedWriter.write("Size: " + pizza.getSize());
+                    bufferedWriter.write("    Size: " + pizza.getSize());
                     bufferedWriter.newLine();
-                    bufferedWriter.write("Crust: " + pizza.getCrust());
+                    bufferedWriter.write("    Crust: " + pizza.getCrust());
                     bufferedWriter.newLine();
 
                     for (Topping topping : pizza.getToppings()) {
-                        bufferedWriter.write("Topping: " + topping.getName());
+                        bufferedWriter.write("    Topping: " + topping.getName());
 
                         if (topping.isExtra()) {
                             bufferedWriter.write(" (Extra)");
@@ -56,37 +63,41 @@ public class ReceiptFileManager {
 
                     }
                    for (String sauce : pizza.getSauces()) {
-                       bufferedWriter.write("Sauce: " + sauce);
+                       bufferedWriter.write("    Sauce: " + sauce);
                        bufferedWriter.newLine();
                    }
                    for (String side : pizza.getSides()) {
-                       bufferedWriter.write("Side: " + side);
+                       bufferedWriter.write("    Side: " + side);
                        bufferedWriter.newLine();
                    }
                    if (pizza.isStuffedCrust()) {
-                       bufferedWriter.write("Stuffed Crust: Yes");
+                       bufferedWriter.write("    Stuffed Crust: Yes");
                        bufferedWriter.newLine();
                    }
                 } else if (product instanceof Drink) {
                     Drink drink = (Drink) product;
 
-                    bufferedWriter.write("Size: " + drink.getSize());
+                    bufferedWriter.write("    Size: " + drink.getSize());
                     bufferedWriter.newLine();
-                    bufferedWriter.write("Flavor: " + drink.getFlavor());
+                    bufferedWriter.write("    Flavor: " + drink.getFlavor());
                     bufferedWriter.newLine();
 
                 }
 
-                bufferedWriter.write("Price: " + product.getPrice());
+                bufferedWriter.write(String.format("%-30s%10s", "Price:", "$" + product.getPrice()));
+                bufferedWriter.newLine();
+                bufferedWriter.write("----------------------------------------");
                 bufferedWriter.newLine();
 
             }
 
-            bufferedWriter.write("--------------------------------------");
+            bufferedWriter.write("----------------------------------------");
             bufferedWriter.newLine();
-            bufferedWriter.write("Total: $" + order.getTotal());
+            bufferedWriter.write(String.format("%-30s%10s", "Total:", "$" + order.getTotal()));
             bufferedWriter.newLine();
-
+            bufferedWriter.write("========================================");
+            bufferedWriter.newLine();
+            bufferedWriter.write("      Thank you for your order!");
             bufferedWriter.close();
             System.out.println(receiptFile.getAbsolutePath());
 
