@@ -227,7 +227,7 @@ public class UserInterface {
             System.out.println("8) Pineapple");
             System.out.println("9) Anchovies");
             System.out.println("0) Done adding regular toppings");
-            System.out.print("Enter your choice: ");
+            System.out.print("\nEnter your choice: ");
             int regularChoice = scanner.nextInt();
             scanner.nextLine();
             String regular = "";
@@ -270,13 +270,78 @@ public class UserInterface {
         boolean addingSauce = true;
 
         while (addingSauce) {
-            
-        }
+            System.out.println("Select your sauces:");
+            System.out.println("\n1) Marinara");
+            System.out.println("2) Alfredo");
+            System.out.println("3) Pesto");
+            System.out.println("4) BBQ");
+            System.out.println("5) Buffalo");
+            System.out.println("6) Olive Oil");
+            System.out.println("0) Done adding sauces");
+            System.out.print("\nEnter your choice: ");
+            int sauceChoice = scanner.nextInt();
+            scanner.nextLine();
+            String sauce = "";
 
+            if (sauceChoice == 1) {
+                sauce = "Marinara";
+            } else if (sauceChoice == 2) {
+                sauce = "Alfredo";
+            } else if (sauceChoice == 3) {
+                sauce = "Pesto";
+            } else if (sauceChoice == 4) {
+                sauce = "BBQ";
+            } else if (sauceChoice == 5) {
+                sauce = "Buffalo";
+            } else if (sauceChoice == 6) {
+                sauce = "Olive Oil";
+            } else if (sauceChoice == 0) {
+                System.out.println("Your done adding sauces.");
+                addingSauce = false;
+            } else {
+                System.out.println("Invalid choice. Please try again.");
+            }
+            if (!sauce.isEmpty()) {
+                pizza.addSauce(sauce);
+            }
+
+        }
+        boolean addingSide = true;
+        while (addingSide) {
+            System.out.println("Select your sides:");
+            System.out.println("\n1) Red Pepper Flakes");
+            System.out.println("2) Parmesan");
+            System.out.println("0) Done adding sides");
+            System.out.println("\nEnter your choice: ");
+            int sideChoice = scanner.nextInt();
+            scanner.nextLine();
+            String side = "";
+
+            if (sideChoice == 1) {
+                side = "Red Pepper Flakes";
+            } else if (sideChoice == 2) {
+                side = "Parmesan";
+            } else if (sideChoice == 0) {
+                System.out.println("Your done adding sides.");
+                addingSide = false;
+            } else {
+                System.out.println("Invalid choice. Please try again.");
+            }
+            if (!side.isEmpty()) {
+                pizza.addSide(side);
+            }
+        }
+        System.out.print("Would you liked stuffed crust? (Y/N): ");
+        String stuffedChoice = scanner.nextLine();
+        if (stuffedChoice.equalsIgnoreCase("Y")) {
+            pizza.setStuffedCrust(true);
+        }
+        order.addProduct(pizza);
+        System.out.println("Pizza has been successfully added to your order!");
     }
 
     private void addDrink(Order order) {
-
+        
     }
 
     private void addGarlicKnots(Order order) {
