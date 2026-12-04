@@ -89,16 +89,16 @@ Once an order is confirmed, a receipt will automatically be generated and saved 
 ## Application Screenshots
 
 ### Home Screen
-![Home Screen](screenshots/home-screen.png.png)
+![Home Screen](src/main/screenshots/home-screen.png.png)
 
 ### Pizza Customization
-![Pizza Customization](screenshots/pizza-customization.png.png)
+![Pizza Customization](src/main/screenshots/pizza-customization.png.png)
 
 ### Checkout
-![Checkout](screenshots/checkout.png.png)
+![Checkout](src/main/screenshots/checkout.png.png)
 
 ### Receipt
-![Receipt](screenshots/receipt.png.png)
+![Receipt](src/main/screenshots/receipt.png.png)
 ## UML Class Diagram
 The following UML class diagram shows the structure of the application, including its classes, interfaces, inheritance, and relationships.
 ![UML Class Diagram](Sicilianos-Pizza%20Diagram.drawio%20(1).png)
