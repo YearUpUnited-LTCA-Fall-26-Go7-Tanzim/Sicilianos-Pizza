@@ -9,6 +9,15 @@ public class UserInterface {
     public UserInterface() {
         scanner = new Scanner(System.in);
     }
+    private int getIntInput() {
+        while (!scanner.hasNextInt()) {
+            System.out.println("Invalid input. Please enter a number: ");
+            scanner.nextLine();
+        }
+        int choice = scanner.nextInt();
+        scanner.nextLine();
+        return choice;
+    }
 
     public void display() {
         boolean running = true;
@@ -26,8 +35,7 @@ public class UserInterface {
         System.out.println("1) New Order");
         System.out.println("0) Exit");
         System.out.print("Enter your choice: ");
-        int choice = scanner.nextInt();
-        scanner.nextLine();
+        int choice = getIntInput();
 
         if (choice == 1) {
             Order order = new Order();
@@ -60,8 +68,7 @@ public class UserInterface {
             System.out.println("4) Checkout");
             System.out.println("0) Cancel order");
             System.out.print("\nEnter your choice: ");
-            int choice = scanner.nextInt();
-            scanner.nextLine();
+            int choice = getIntInput();
 
             if (choice == 1) {
                 addPizza(order);
@@ -91,8 +98,7 @@ public class UserInterface {
         System.out.println("3) Thick");
         System.out.println("4) Cauliflower");
         System.out.print("\nEnter your choice: ");
-        int choice = scanner.nextInt();
-        scanner.nextLine();
+        int choice = getIntInput();
 
         String crust = "";
 
@@ -114,8 +120,7 @@ public class UserInterface {
         System.out.println("2) Medium (12In)");
         System.out.println("3) Large (16In)");
         System.out.println("\nEnter your choice: ");
-        int sizeChoice = scanner.nextInt();
-        scanner.nextLine();
+        int sizeChoice = getIntInput();
 
         String size = "";
 
@@ -142,8 +147,7 @@ public class UserInterface {
             System.out.println("6) Meatball");
             System.out.println("0) Done adding meat");
             System.out.print("Enter your choice: ");
-            int meatChoice = scanner.nextInt();
-            scanner.nextLine();
+            int meatChoice = getIntInput();
             String meat = "";
 
             if (meatChoice == 1) {
@@ -186,8 +190,7 @@ public class UserInterface {
             System.out.println("5) Feta");
             System.out.println("0) Done adding cheese");
             System.out.println("\nEnter your choice: ");
-            int cheeseChoice = scanner.nextInt();
-            scanner.nextLine();
+            int cheeseChoice = getIntInput();
             String cheese = "";
 
             if (cheeseChoice == 1) {
@@ -232,8 +235,7 @@ public class UserInterface {
             System.out.println("9) Anchovies");
             System.out.println("0) Done adding regular toppings");
             System.out.print("\nEnter your choice: ");
-            int regularChoice = scanner.nextInt();
-            scanner.nextLine();
+            int regularChoice = getIntInput();
             String regular = "";
 
             if (regularChoice == 1) {
@@ -283,8 +285,7 @@ public class UserInterface {
             System.out.println("6) Olive Oil");
             System.out.println("0) Done adding sauces");
             System.out.print("\nEnter your choice: ");
-            int sauceChoice = scanner.nextInt();
-            scanner.nextLine();
+            int sauceChoice = getIntInput();
             String sauce = "";
 
             if (sauceChoice == 1) {
@@ -317,8 +318,7 @@ public class UserInterface {
             System.out.println("2) Parmesan");
             System.out.println("0) Done adding sides");
             System.out.println("\nEnter your choice: ");
-            int sideChoice = scanner.nextInt();
-            scanner.nextLine();
+            int sideChoice = getIntInput();
             String side = "";
 
             if (sideChoice == 1) {
@@ -350,8 +350,7 @@ public class UserInterface {
         System.out.println("2) Medium ($2.50)");
         System.out.println("3) Large ($3.00)");
         System.out.print("\nEnter your choice: ");
-        int sizeChoice = scanner.nextInt();
-        scanner.nextLine();
+        int sizeChoice = getIntInput();
         String size = "";
 
         if (sizeChoice == 1) {
@@ -371,8 +370,7 @@ public class UserInterface {
         System.out.println("4) Dr. Pepper");
         System.out.println("5) Water");
         System.out.println("\nEnter your choice: ");
-        int flavorChoice = scanner.nextInt();
-        scanner.nextLine();
+        int flavorChoice = getIntInput();
         String flavor = "";
 
         if (flavorChoice == 1) {
@@ -447,8 +445,7 @@ public class UserInterface {
         System.out.println("\n\n1) Confirm Order");
         System.out.println("0) cancel Order");
         System.out.print("\nEnter your choice: ");
-        int orderChoice = scanner.nextInt();
-        scanner.nextLine();
+        int orderChoice = getIntInput();
 
         if (orderChoice == 1) {
             ReceiptFileManager receiptFileManager = new ReceiptFileManager();
