@@ -341,7 +341,54 @@ public class UserInterface {
     }
 
     private void addDrink(Order order) {
-        
+        System.out.println("Select your drink size:");
+        System.out.println("\n1) Small ($2.00)");
+        System.out.println("2) Medium ($2.50)");
+        System.out.println("3) Large ($3.00)");
+        System.out.print("\nEnter your choice: ");
+        int sizeChoice = scanner.nextInt();
+        scanner.nextLine();
+        String size = "";
+
+        if (sizeChoice == 1) {
+            size = "Small";
+        } else if (sizeChoice == 2) {
+            size = "Medium";
+        } else if (sizeChoice == 3) {
+            size = "Large";
+        } else {
+            System.out.println("Invalid choice. Please try again.");
+            return;
+        }
+        System.out.println("Select your drink flavor:");
+        System.out.println("\n1) Coca-Cola");
+        System.out.println("2) Sprite");
+        System.out.println("3) Fanta");
+        System.out.println("4) Dr. Pepper");
+        System.out.println("5) Water");
+        System.out.println("\nEnter your choice: ");
+        int flavorChoice = scanner.nextInt();
+        scanner.nextLine();
+        String flavor = "";
+
+        if (flavorChoice == 1) {
+            flavor = "Coca-Cola";
+        } else if (flavorChoice == 2) {
+            flavor = "Sprite";
+        } else if (flavorChoice == 3) {
+            flavor = "Fanta";
+        } else if (flavorChoice == 4) {
+            flavor = "Dr. Pepper";
+        } else if (flavorChoice == 5) {
+            flavor = "water";
+        } else {
+            System.out.println("Invalid choice. Please try again.");
+            return;
+        }
+        Drink drink = new Drink(size, flavor);
+        order.addProduct(drink);
+        System.out.println("Drink has been successfully added to your order!");
+
     }
 
     private void addGarlicKnots(Order order) {
