@@ -18,6 +18,18 @@ public class UserInterface {
         scanner.nextLine();
         return choice;
     }
+    private boolean getYesNoInput() {
+        while (true) {
+            String answer = scanner.nextLine();
+            if (answer.equalsIgnoreCase("Y")) {
+                return true;
+            } else if (answer.equalsIgnoreCase("N")) {
+                return false;
+            } else {
+                System.out.println("Invalid input. Please enter Y or N:");
+            }
+        }
+    }
 
     public void display() {
         boolean running = true;
@@ -171,11 +183,8 @@ public class UserInterface {
             if (!meat.isEmpty()) {
                 System.out.print("Would you like extra meat? (Y/N): ");
                 String extraChoice = scanner.nextLine();
-                boolean extra = false;
+                boolean extra = getYesNoInput();
 
-                if (extraChoice.equalsIgnoreCase("Y")) {
-                    extra = true;
-                }
                 Topping topping = new Topping(meat, "Meat", extra);
                 pizza.addTopping(topping);
             }
@@ -212,10 +221,8 @@ public class UserInterface {
             if (!cheese.isEmpty()) {
                 System.out.print("Would you like extra cheese? (Y/N): ");
                 String extraChoice = scanner.nextLine();
-                boolean extra = false;
-                if (extraChoice.equalsIgnoreCase("Y")) {
-                    extra = true;
-                }
+                boolean extra = getYesNoInput();
+
                 Topping topping = new Topping(cheese, "Cheese", extra);
                 pizza.addTopping(topping);
             }
@@ -265,10 +272,8 @@ public class UserInterface {
             if (!regular.isEmpty()) {
                 System.out.print("Would you like extra Regular toppings (Y/N): ");
                 String regularExtra = scanner.nextLine();
-                boolean extra = false;
-                if (regularExtra.equalsIgnoreCase("Y")) {
-                    extra = true;
-                }
+                boolean extra = getYesNoInput();
+
                 Topping topping = new Topping(regular, "Regular", extra);
                 pizza.addTopping(topping);
             }
@@ -336,10 +341,8 @@ public class UserInterface {
             }
         }
         System.out.print("Would you liked stuffed crust? (Y/N): ");
-        String stuffedChoice = scanner.nextLine();
-        if (stuffedChoice.equalsIgnoreCase("Y")) {
-            pizza.setStuffedCrust(true);
-        }
+        pizza.setStuffedCrust(getYesNoInput());
+
         order.addProduct(pizza);
         System.out.println("Pizza has been successfully added to your order!");
     }
