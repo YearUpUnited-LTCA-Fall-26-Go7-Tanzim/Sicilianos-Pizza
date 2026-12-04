@@ -26,7 +26,11 @@ public class ReceiptFileManager {
         try {
             FileWriter writer = new FileWriter(receiptFile);
             BufferedWriter bufferedWriter = new BufferedWriter(writer);
-            bufferedWriter.write("Sicilianos Pizza Receipt");
+            bufferedWriter.write("=============================================");
+            bufferedWriter.newLine();
+            bufferedWriter.write("             SICILIANOS PIZZA");
+            bufferedWriter.newLine();
+            bufferedWriter.write("=============================================");
             bufferedWriter.newLine();
 
             for (Product product : order.getProducts()) {

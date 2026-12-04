@@ -50,6 +50,10 @@ public class UserInterface {
             System.out.println("=================================");
             System.out.println("           ORDER MENU");
             System.out.println("=================================");
+            System.out.println("\nCurrent Order:");
+            for (Product product : order.getProducts()) {
+                System.out.println(product.getName());
+            }
             System.out.println("\n1) Add Pizza");
             System.out.println("2) Add Drink");
             System.out.println("3) Add Garlic Knots");
