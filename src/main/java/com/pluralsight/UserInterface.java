@@ -66,7 +66,7 @@ public class UserInterface {
             } else if (choice == 3) {
                 addGarlicKnots(order);
             } else if (choice == 4) {
-                checkout(order);
+                ordering = checkout(order);
             } else if (choice == 0) {
                 System.out.println("Order canceled.");
                 ordering = false;
@@ -397,10 +397,10 @@ public class UserInterface {
         System.out.println("Garlic Knots have been successfully added to the order");
     }
 
-    private void checkout(Order order) {
+    private boolean checkout(Order order) {
         if (order.getProducts().isEmpty()) {
             System.out.println("Your order is empty ");
-            return;
+            return true;
         }
         System.out.println("================================");
         System.out.println("        ORDER SUMMARY");
@@ -449,10 +449,13 @@ public class UserInterface {
         if (orderChoice == 1) {
             ReceiptFileManager receiptFileManager = new ReceiptFileManager();
             receiptFileManager.saveReceipt(order);
+            return false;
         } else if (orderChoice == 0) {
             System.out.println("Order has been canceled.");
+            return false;
         } else {
             System.out.println("Invalid choice. Please try again.");
+            return true;
         }
 
     }
