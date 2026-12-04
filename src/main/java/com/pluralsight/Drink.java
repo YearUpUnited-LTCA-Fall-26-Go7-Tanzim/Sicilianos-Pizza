@@ -14,10 +14,12 @@ public class Drink extends Product {
     }
 
     public String getSize() {
+
         return size;
     }
 
     public String getFlavor() {
+
         return flavor;
     }
 
@@ -27,10 +29,8 @@ public class Drink extends Product {
             return new BigDecimal("2.00");
         } else if (size.equalsIgnoreCase("Medium")) {
             return new BigDecimal("2.50");
-
         } else if (size.equalsIgnoreCase("Large")) {
             return new BigDecimal("3.00");
-
         }
         return BigDecimal.ZERO;
     }

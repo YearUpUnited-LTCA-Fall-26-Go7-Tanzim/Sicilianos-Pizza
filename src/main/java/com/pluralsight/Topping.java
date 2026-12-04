@@ -15,14 +15,17 @@ public class Topping {
     }
 
     public String getName() {
+
         return name;
     }
 
     public String getCategory() {
+
         return category;
     }
 
     public boolean isExtra() {
+
         return extra;
     }
 
